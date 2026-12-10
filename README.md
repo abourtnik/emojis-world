@@ -384,7 +384,7 @@ API Rate Limiting : **500 REQUESTS / DAY / IP**.
 | X-Ratelimit-Remaining | Your current number of request                                             | 100        |
 | X-Ratelimit-Reset     | Date in timestamp at which the rate limit resets                           | 1743518607 |
 
-* API is using PHP with Laravel 12 framework
+* API is using PHP with Laravel 13 framework
 * All emojis data are stored in a MySQL and Typesense databases
 
 ---

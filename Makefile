@@ -16,7 +16,7 @@ reset: ## Reset database and run seeders
 start: ## Start dev server
 	docker compose -p emojisworld up -d
 	@echo "\nDevelopment servers launched !\n"
-	@echo "🌏  Web: http://emojisworld.local"
+	@echo "🌏 Web: http://emojisworld.local"
 	@echo "🛠️  API: http://api.emojisworld.local/v1"
 
 stop: ## Stop dev server

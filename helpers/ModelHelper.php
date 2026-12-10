@@ -101,6 +101,8 @@ namespace App\Models{
 /**
  * @property int $id
  * @property string $name
+ * @property string|null $description
+ * @property string|null $emoji
  * @property string $image
  * @property string $slug
  * @property string|null $start_date
@@ -114,6 +116,8 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Event whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Event whereEmoji($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event whereEndDate($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Event whereImage($value)
