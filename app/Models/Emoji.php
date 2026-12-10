@@ -127,6 +127,20 @@ class Emoji extends Model
         return Attribute::get(fn () => $this->group_id ?? $this->id);
     }
 
+    protected function isChildren(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => !$this->is_parent
+        );
+    }
+
+    protected function isParent(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => is_null($this->parent_id)
+        );
+    }
+
     /**
      * -------------------- SCOPES --------------------
      */

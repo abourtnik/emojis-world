@@ -5,16 +5,17 @@ namespace App\Http\Controllers;
 use App\Actions\ShowEmojiPage;
 use App\Models\Emoji;
 use App\Models\History;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
 
 class EmojiController extends Controller
 {
-    public function show(Emoji $emoji): View
+    public function show(Emoji $emoji): Response
     {
-        return view('pages.emoji', ShowEmojiPage::for($emoji));
+        return response()
+            ->view('pages.emoji', ShowEmojiPage::for($emoji))
+            ->header('X-Robots-Tag', $emoji->is_children ? 'noindex, follow' : 'all');
     }
 
     public function increment(Emoji $emoji): Response

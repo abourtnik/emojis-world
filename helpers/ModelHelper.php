@@ -64,6 +64,8 @@ namespace App\Models{
  * @property-read mixed $description_html
  * @property-read \Illuminate\Database\Eloquent\Collection<int, Emoji> $group
  * @property-read int|null $group_count
+ * @property-read mixed $is_children
+ * @property-read mixed $is_parent
  * @property-read mixed $keywords_as_string
  * @property-read Emoji|null $parent
  * @property-read mixed $route

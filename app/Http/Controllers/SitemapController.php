@@ -12,7 +12,11 @@ class SitemapController extends Controller
     public function emojis(): Response
     {
         return $this->renderSitemap('emojis', function () {
-            return Emoji::query()->select(['id', 'slug'])->orderBy('id')->get();
+            return Emoji::query()
+                ->select(['id', 'slug'])
+                ->withoutChildren()
+                ->orderBy('id')
+                ->get();
         });
     }
 
