@@ -11,7 +11,7 @@
 <a href="https://github.com/abourtnik/emojis-world/actions">
 <img src="https://github.com/abourtnik/emojis-world/actions/workflows/CI-CD.yml/badge.svg" alt="Build Status">
 </a>
-<a href="https://www.paypal.com/donate/?hosted_button_id=P4KH8VMKM6XMJ">
+<a href="https://www.paypal.com/donate?hosted_button_id=NVFWWQRU79TNW">
 <img src="https://img.shields.io/badge/Donate-blue?logo=paypal" alt="Donate Paypal">
 </a>
 

@@ -9,10 +9,8 @@ export default defineConfig({
             host: 'localhost',
         },
         watch: {
-            ignored: [
-                '.env'
-            ]
-        }
+            ignored: ['**/.env', '**/.env.*', '**/vendor/**', '**/storage/**'],
+        },
     },
     plugins: [
         laravel({
