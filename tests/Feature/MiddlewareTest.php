@@ -45,22 +45,22 @@ class MiddlewareTest extends TestCase
         $this->get(route('emojis.index'))
             ->assertStatus(200)
             ->assertHeader('X-Ratelimit-Limit', $limit)
-            ->assertHeader('X-Ratelimit-Remaining', $limit - 1);;
+            ->assertHeader('X-Ratelimit-Remaining', $limit - 1);
     }
 
     public function test_rate_limit_decreases_remaining(): void
     {
         $limit = config('limit.value');
 
-        foreach(range(1, $limit) as $i) {
+        foreach (range(1, $limit) as $i) {
             $this->get(route('emojis.index'))
                 ->assertOk()
                 ->assertHeader('X-Ratelimit-Remaining', $limit - $i);
         }
 
-       $this->get(route('emojis.index'))
-           ->assertStatus(429)
-           ->assertHeader('Retry-After', 60 * 60 * 24);
+        $this->get(route('emojis.index'))
+            ->assertStatus(429)
+            ->assertHeader('Retry-After', 60 * 60 * 24);
     }
 
     public function test_crawler(): void

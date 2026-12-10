@@ -15,7 +15,6 @@ class EndpointService
         $this->endpoints = collect();
 
         foreach (config('endpoints') as $endpoint) {
-
             $params = collect();
             foreach ($endpoint['params'] ?? [] as $param) {
                 $params->push(new Parameter(
@@ -43,5 +42,4 @@ class EndpointService
     {
         return $this->endpoints;
     }
-
 }

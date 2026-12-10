@@ -17,13 +17,13 @@ class EventService
         return Cache::remember('events', $cacheTTL, function () {
             return Event::query()
                 ->select('t.*')
-                ->selectRaw("
+                ->selectRaw('
                 CASE
                     WHEN CURDATE() BETWEEN t.actual_start_date AND t.actual_end_date
                     THEN 1
                     ELSE 0
                 END AS is_active
-            ")
+            ')
                 ->fromSub(function (Builder $q) {
                     $q->select('*')
                         ->selectRaw("STR_TO_DATE(CONCAT(YEAR(CURDATE()), '-', start_date), '%Y-%m-%d') AS actual_start_date")

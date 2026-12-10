@@ -15,7 +15,7 @@ class HistoryController extends Controller
 
         History::query()->where('visitor_id', $visitorId)->delete();
 
-        Cache::forget('visitor-' .$visitorId. '-history');
+        Cache::forget('visitor-'.$visitorId.'-history');
 
         return redirect()->route('pages.index');
     }

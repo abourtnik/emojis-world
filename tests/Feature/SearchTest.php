@@ -25,8 +25,7 @@ class SearchTest extends TestCase
         $this->get(route('emojis.search', ['q' => 'apple']))
             ->assertStatus(200)
             ->assertJsonPath('total', 1)
-            ->assertJson(fn (AssertableJson $json) =>
-            $json
+            ->assertJson(fn (AssertableJson $json) => $json
                 ->has('results', 1)
                 ->has('total')
             );
@@ -35,7 +34,7 @@ class SearchTest extends TestCase
     public function test_bad_query_search(): void
     {
         $queries = [
-            '' ,
+            '',
             '?q=apple&categories=bad',
             '?q=apple&sub_categories=bad',
             '?q=apple&versions=bad',
@@ -51,10 +50,8 @@ class SearchTest extends TestCase
         foreach ($queries as $query) {
             $this->get(route('emojis.search').$query)
                 ->assertStatus(422)
-                ->assertJson(fn (AssertableJson $json) =>
-                    $json->whereType('message', 'string')
+                ->assertJson(fn (AssertableJson $json) => $json->whereType('message', 'string')
                 );
         }
-
     }
 }

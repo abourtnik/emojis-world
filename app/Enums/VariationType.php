@@ -13,9 +13,9 @@ enum VariationType
     {
         return match ($this) {
             self::NoTone => 'variations.no_tone',
-            self::OneTone    => 'variations.one_tone',
-            self::TwoTones  => 'variations.two_tones',
-            self::TwoPeople  => 'variations.two_people',
+            self::OneTone => 'variations.one_tone',
+            self::TwoTones => 'variations.two_tones',
+            self::TwoPeople => 'variations.two_people',
         };
     }
 }

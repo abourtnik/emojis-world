@@ -12,7 +12,6 @@ Route::domain(config('app.api_url'))
     ->prefix('v'.config('app.api_version'))
     ->middleware([ApiResponse::class, 'throttle:api', CheckIp::class, IsBannedIp::class, Logger::class])
     ->group(function () {
-
         // EMOJIS
         Route::controller(EmojiController::class)
             ->name('emojis.')
@@ -30,6 +29,5 @@ Route::domain(config('app.api_url'))
             ->name('categories.')
             ->group(function () {
                 Route::get('/', 'index')->name('index');
-        });
-});
-
+            });
+    });

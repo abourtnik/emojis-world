@@ -4,9 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Emoji;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 use Illuminate\Testing\Fluent\AssertableJson;
-
+use Tests\TestCase;
 
 class ApiTest extends TestCase
 {
@@ -16,7 +15,7 @@ class ApiTest extends TestCase
     {
         $this->get(route('emojis.index'))
             ->assertStatus(200)
-            ->assertJson(fn (AssertableJson $json) => $json->whereType('message', 'string'));;
+            ->assertJson(fn (AssertableJson $json) => $json->whereType('message', 'string'));
     }
 
     public function test_random_endpoint(): void
@@ -28,10 +27,9 @@ class ApiTest extends TestCase
         $this->get(route('emojis.random'))
             ->assertStatus(200)
             ->assertJsonPath('total', 10)
-            ->assertJson(fn (AssertableJson $json) =>
-                $json
-                    ->has('results', 10)
-                    ->has('total')
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('results', 10)
+                ->has('total')
             );
     }
 
@@ -44,8 +42,7 @@ class ApiTest extends TestCase
         $this->get(route('emojis.popular'))
             ->assertStatus(200)
             ->assertJsonPath('total', 10)
-            ->assertJson(fn (AssertableJson $json) =>
-            $json
+            ->assertJson(fn (AssertableJson $json) => $json
                 ->has('results', 10)
                 ->has('total')
             );
@@ -60,5 +57,4 @@ class ApiTest extends TestCase
         $this->get(route('emojis.emoji', $emoji))
             ->assertStatus(200);
     }
-
 }

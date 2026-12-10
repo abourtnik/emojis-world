@@ -15,7 +15,9 @@ use Illuminate\Support\Facades\Cache;
 final class ShowEmojiPage
 {
     private Collection $group;
+
     private VariationType $variationType;
+
     public function __construct(private readonly Emoji $emoji)
     {
         $this->group = $emoji->group()->get();
@@ -55,16 +57,16 @@ final class ShowEmojiPage
             ->where('direction', $this->emoji->direction)
             ->groupBy(fn (Emoji $e) => $e->gender->label());
 
-       return $this->withDefault($grouped);
+        return $this->withDefault($grouped);
     }
 
     private function resolveVariationType(): VariationType
     {
         return match (true) {
-            $this->group->contains('gender', Gender::Mix)                 => VariationType::TwoPeople,
+            $this->group->contains('gender', Gender::Mix) => VariationType::TwoPeople,
             $this->group->every('skin_tone', SkinTone::None) => VariationType::NoTone,
-            $this->group->whereNotNull('skin_tone_2')->isNotEmpty()  => VariationType::TwoTones,
-            default                                                       => VariationType::OneTone,
+            $this->group->whereNotNull('skin_tone_2')->isNotEmpty() => VariationType::TwoTones,
+            default => VariationType::OneTone,
         };
     }
 
@@ -77,7 +79,7 @@ final class ShowEmojiPage
     {
         // For emoji woman-with-headscarf
         if (!Arr::exists($group, Gender::Neutral->label())) {
-             return $group;
+            return $group;
         }
 
         if ($group[Gender::Neutral->label()]->contains((fn (Emoji $e) => $e->skin_tone === SkinTone::None))) {
@@ -87,7 +89,7 @@ final class ShowEmojiPage
         // For emoji light-skin-tone
         $group[Gender::Neutral->label()]->prepend(null);
 
-        return  $group;
+        return $group;
     }
 
     private function similarEmojis(): Collection

@@ -1,17 +1,16 @@
 <?php
 
-use App\Http\Middleware\Logger;
-use App\Http\Middleware\StripEmptyParams;
-use App\Http\Middleware\CheckIp;
-use App\Http\Middleware\AssignVisitorId;
-use App\Http\Middleware\BlockBot;
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\EmojiController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Middleware\AssignVisitorId;
+use App\Http\Middleware\BlockBot;
+use App\Http\Middleware\CheckIp;
+use App\Http\Middleware\Logger;
+use App\Http\Middleware\StripEmptyParams;
+use Illuminate\Support\Facades\Route;
 
 Route::domain(config('app.url'))
     ->group(function () {
@@ -37,6 +36,5 @@ Route::domain(config('app.url'))
                 Route::get('/emojis.xml', 'emojis')->name('emojis');
                 Route::get('/events.xml', 'events')->name('events');
             });
-
     }
-);
+    );

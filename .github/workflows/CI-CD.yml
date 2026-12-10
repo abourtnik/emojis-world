@@ -9,6 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  format:
+    runs-on: ubuntu-latest
+    container: abourtnik/laravel
+    steps:
+      - uses: actions/checkout@v5
+      - name: 📦 Install dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: ⚙️ Run Laravel Pint
+        run: ./vendor/bin/pint --test
   lint:
     runs-on: ubuntu-latest
     container: abourtnik/laravel

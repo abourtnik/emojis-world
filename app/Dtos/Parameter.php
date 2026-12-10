@@ -5,8 +5,11 @@ namespace App\Dtos;
 class Parameter
 {
     public string $name;
+
     public bool $required;
+
     public string $type;
+
     public string $description;
 
     public function __construct(
@@ -14,7 +17,6 @@ class Parameter
         bool $required,
         string $type,
         string $description
-
     ) {
         $this->name = $name;
         $this->required = $required;

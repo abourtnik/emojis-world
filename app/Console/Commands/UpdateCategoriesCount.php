@@ -31,18 +31,15 @@ class UpdateCategoriesCount extends Command
         $categories = Category::all();
 
         foreach ($categories as $category) {
-
             $count = Emoji::query()->where('category_id', $category->id)->count();
 
             $category->update(['count' => $count]);
 
             foreach ($category->subCategories as $subCategory) {
-
                 $count = Emoji::query()->where('sub_category_id', $subCategory->id)->count();
 
                 $subCategory->update(['count' => $count]);
             }
-
         }
 
         Cache::forget('api_categories');

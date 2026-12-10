@@ -23,18 +23,16 @@ class DatabaseCreate extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return int
      */
-    public function handle() : int
+    public function handle(): int
     {
-        $name = $this->argument('name') ?: config("database.connections.mysql.database");
+        $name = $this->argument('name') ?: config('database.connections.mysql.database');
 
-        config(["database.connections.mysql.database" => null]);
+        config(['database.connections.mysql.database' => null]);
 
         DB::statement("CREATE DATABASE IF NOT EXISTS $name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
 
-        config(["database.connections.mysql.database" => $name]);
+        config(['database.connections.mysql.database' => $name]);
 
         return Command::SUCCESS;
     }

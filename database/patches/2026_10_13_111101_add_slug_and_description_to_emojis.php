@@ -1,15 +1,13 @@
 <?php
 
 use App\Models\Emoji;
-use Rappasoft\LaravelPatches\Patch;
 use Illuminate\Support\Str;
+use Rappasoft\LaravelPatches\Patch;
 
 class AddSlugAndDescriptionToEmojis extends Patch
 {
     /**
      * Run the patch.
-     *
-     * @return void
      */
     public function up(): void
     {
@@ -25,8 +23,6 @@ class AddSlugAndDescriptionToEmojis extends Patch
 
     /**
      * Reverse the patch.
-     *
-     * @return void
      */
     public function down(): void
     {

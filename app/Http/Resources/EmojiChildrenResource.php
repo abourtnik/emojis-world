@@ -11,7 +11,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class EmojiChildrenResource extends JsonResource
 {
-
     public static $wrap = null;
 
     /**

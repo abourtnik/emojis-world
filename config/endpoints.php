@@ -10,31 +10,31 @@ return [
                 'name' => 'q',
                 'type' => 'string',
                 'required' => true,
-                'description' => 'Keyword to search for'
+                'description' => 'Keyword to search for',
             ],
             [
                 'name' => 'limit',
                 'type' => 'integer',
                 'required' => false,
-                'description' => 'Number of results to return (maximum 50)'
+                'description' => 'Number of results to return (maximum 50)',
             ],
             [
                 'name' => 'categories',
                 'type' => 'list of integers',
                 'required' => false,
-                'description' => 'Filter response by categories ids'
+                'description' => 'Filter response by categories ids',
             ],
             [
                 'name' => 'sub_categories',
                 'type' => 'list of integers',
                 'required' => false,
-                'description' => 'Filter response by sub_categories ids'
+                'description' => 'Filter response by sub_categories ids',
             ],
             [
                 'name' => 'versions',
                 'type' => 'list of floats',
                 'required' => false,
-                'description' => 'Filter response by specifics unicode versions'
+                'description' => 'Filter response by specifics unicode versions',
             ],
         ],
         'example' => '/search?q=party&categories=7,8,6&sub_categories=61,66,63&versions=0.6,13.0',
@@ -49,13 +49,13 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 7,
-                        'name' => 'Activities'
+                        'name' => 'Activities',
                     ],
                     'sub_category' => [
                         'id' => 67,
-                        'name' => 'Activities'
+                        'name' => 'Activities',
                     ],
-                    'children' => []
+                    'children' => [],
                 ],
                 [
                     'id' => 1248,
@@ -65,13 +65,13 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 8,
-                        'name' => 'Objects'
+                        'name' => 'Objects',
                     ],
                     'sub_category' => [
                         'id' => 66,
-                        'name' => 'clothing'
+                        'name' => 'clothing',
                     ],
-                    'children' => []
+                    'children' => [],
                 ],
                 [
                     'id' => 1687,
@@ -81,16 +81,16 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 7,
-                        'name' => 'Activities'
+                        'name' => 'Activities',
                     ],
                     'sub_category' => [
                         'id' => 61,
-                        'name' => 'event'
+                        'name' => 'event',
                     ],
-                    'children' => []
-                ]
-            ]
-        ]
+                    'children' => [],
+                ],
+            ],
+        ],
     ],
     [
         'name' => 'Random emojis',
@@ -101,25 +101,25 @@ return [
                 'name' => 'limit',
                 'type' => 'integer',
                 'required' => false,
-                'description' => 'Number of results to return'
+                'description' => 'Number of results to return',
             ],
             [
                 'name' => 'categories',
                 'type' => 'List of Integers',
                 'required' => false,
-                'description' => 'Filter response by categories ids'
+                'description' => 'Filter response by categories ids',
             ],
             [
                 'name' => 'sub_categories',
                 'type' => 'List of Integers',
                 'required' => false,
-                'description' => 'Filter response by sub_categories ids'
+                'description' => 'Filter response by sub_categories ids',
             ],
             [
                 'name' => 'versions',
                 'type' => 'List of Floats',
                 'required' => false,
-                'description' => 'Filter response by specifics versions	'
+                'description' => 'Filter response by specifics versions	',
             ],
         ],
         'example' => '/random?&categories=7,8,6&sub_categories=61,66,63&versions=13.0&limit=2',
@@ -134,13 +134,13 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 8,
-                        'name' => 'Objects'
+                        'name' => 'Objects',
                     ],
                     'sub_category' => [
                         'id' => 66,
-                        'name' => 'clothing'
+                        'name' => 'clothing',
                     ],
-                    'children' => []
+                    'children' => [],
                 ],
                 [
                     'id' => 1686,
@@ -150,16 +150,16 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 7,
-                        'name' => 'Activities'
+                        'name' => 'Activities',
                     ],
                     'sub_category' => [
                         'id' => 61,
-                        'name' => 'event'
+                        'name' => 'event',
                     ],
-                    'children' => []
-                ]
-            ]
-        ]
+                    'children' => [],
+                ],
+            ],
+        ],
     ],
     [
         'name' => 'Popular emojis',
@@ -170,25 +170,25 @@ return [
                 'name' => 'limit',
                 'type' => 'integer',
                 'required' => false,
-                'description' => 'Number of results to return'
+                'description' => 'Number of results to return',
             ],
             [
                 'name' => 'categories',
                 'type' => 'List of Integers',
                 'required' => false,
-                'description' => 'Filter response by categories ids'
+                'description' => 'Filter response by categories ids',
             ],
             [
                 'name' => 'sub_categories',
                 'type' => 'List of Integers',
                 'required' => false,
-                'description' => 'Filter response by sub_categories ids'
+                'description' => 'Filter response by sub_categories ids',
             ],
             [
                 'name' => 'versions',
                 'type' => 'List of Floats',
                 'required' => false,
-                'description' => 'Filter response by specifics versions	'
+                'description' => 'Filter response by specifics versions	',
             ],
         ],
         'example' => '/popular?&categories=7,8,6&sub_categories=61,63&versions=0.6,13.0&limit=2',
@@ -203,13 +203,13 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 8,
-                        'name' => 'Objects'
+                        'name' => 'Objects',
                     ],
                     'sub_category' => [
                         'id' => 66,
-                        'name' => 'clothing'
+                        'name' => 'clothing',
                     ],
-                    'children' => []
+                    'children' => [],
                 ],
                 [
                     'id' => 1259,
@@ -219,16 +219,16 @@ return [
                     'version' => 0.6,
                     'category' => [
                         'id' => 8,
-                        'name' => 'Objects'
+                        'name' => 'Objects',
                     ],
                     'sub_category' => [
                         'id' => 66,
-                        'name' => 'clothing'
+                        'name' => 'clothing',
                     ],
-                    'children' => []
-                ]
-            ]
-        ]
+                    'children' => [],
+                ],
+            ],
+        ],
     ],
     [
         'name' => 'Categories',
@@ -246,17 +246,17 @@ return [
                         [
                             'id' => 1,
                             'name' => 'face-smiling',
-                            'emojis_count' => 14
+                            'emojis_count' => 14,
                         ],
                         [
                             'id' => 2,
                             'name' => 'face-affection',
-                            'emojis_count' => 9
-                        ]
-                    ]
-                ]
-            ]
-        ]
+                            'emojis_count' => 9,
+                        ],
+                    ],
+                ],
+            ],
+        ],
     ],
     [
         'name' => 'Emoji',
@@ -271,14 +271,13 @@ return [
             'version' => 1.0,
             'category' => [
                 'id' => 1,
-                'name' => 'Smileys & Emotion'
+                'name' => 'Smileys & Emotion',
             ],
             'sub_category' => [
                 'id' => 1,
-                'name' => 'face-smiling'
+                'name' => 'face-smiling',
             ],
-            'children' => []
-        ]
-    ]
-
+            'children' => [],
+        ],
+    ],
 ];

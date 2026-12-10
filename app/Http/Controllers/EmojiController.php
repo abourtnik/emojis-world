@@ -28,7 +28,7 @@ class EmojiController extends Controller
             ['date' => now()]
         );
 
-        Cache::forget('visitor-' .$visitorId. '-history');
+        Cache::forget('visitor-'.$visitorId.'-history');
 
         return response()->noContent();
     }

@@ -1,0 +1,12 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "no_extra_blank_lines": {
+            "tokens": ["curly_brace_block", "extra", "parenthesis_brace_block", "square_brace_block", "throw", "use"]
+        },
+        "not_operator_with_successor_space": false
+    },
+    "exclude": [
+        "helpers"
+    ]
+}

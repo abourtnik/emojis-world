@@ -19,11 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         // GLOBAL
         $exceptions->context(fn () => [
-            'url'        => request()->fullUrl(),
-            'method'     => request()->method(),
-            'ip'         => request()->ip(),
+            'url' => request()->fullUrl(),
+            'method' => request()->method(),
+            'ip' => request()->ip(),
             'user_agent' => request()->userAgent(),
-            'input'      => request()->except(['current_password', 'password', 'password_confirmation', 'token']),
+            'input' => request()->except(['current_password', 'password', 'password_confirmation', 'token']),
         ]);
 
         NotFoundHttpHandler::register($exceptions);

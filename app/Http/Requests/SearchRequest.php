@@ -3,14 +3,13 @@
 namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Validation\Rule;
-use Illuminate\Contracts\Validation\Validator;
 
 class SearchRequest extends FormRequest
 {
-
     /**
      * Indicates if the validator should stop on the first rule failure.
      *
@@ -35,8 +34,7 @@ class SearchRequest extends FormRequest
     {
         $filters = ['categories', 'sub_categories', 'versions'];
 
-        foreach ($filters as $filter){
-
+        foreach ($filters as $filter) {
             $value = $this->input($filter);
 
             if ($this->has($filter) && is_string($value)) {
@@ -66,32 +64,32 @@ class SearchRequest extends FormRequest
                 'sometimes',
                 'integer',
                 'min:1',
-                'max:50'
+                'max:50',
             ],
             'categories' => [
                 'sometimes',
                 'array',
-                'min:1'
+                'min:1',
             ],
             'categories.*' => [
                 'integer',
-                'between:1,10'
+                'between:1,10',
             ],
             'sub_categories' => [
                 'sometimes',
-                'array'
+                'array',
             ],
             'sub_categories.*' => [
                 'integer',
-                'between:1,100'
+                'between:1,100',
             ],
             'versions' => [
                 'sometimes',
-                'array'
+                'array',
             ],
             'versions.*' => [
                 'decimal:1',
-                Rule::in(self::AVAILABLE_VERSIONS)
+                Rule::in(self::AVAILABLE_VERSIONS),
             ],
         ];
 
@@ -99,7 +97,7 @@ class SearchRequest extends FormRequest
             $rules['q'] = [
                 'required',
                 'string',
-                'max:100'
+                'max:100',
             ];
         }
 
@@ -107,7 +105,7 @@ class SearchRequest extends FormRequest
             $rules['search'] = [
                 'sometimes',
                 'string',
-                'max:100'
+                'max:100',
             ];
         }
 
@@ -124,7 +122,7 @@ class SearchRequest extends FormRequest
         return [
             'categories.*' => 'categories must be list of unsigned integers between 1 and 10',
             'sub_categories.*' => 'sub_categories must be list of unsigned integers between 1 and 10',
-            'versions.*' => 'versions must be list of floats in this list : ' . implode(', ', self::AVAILABLE_VERSIONS),
+            'versions.*' => 'versions must be list of floats in this list : '.implode(', ', self::AVAILABLE_VERSIONS),
         ];
     }
 

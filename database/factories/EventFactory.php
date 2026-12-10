@@ -23,7 +23,7 @@ class EventFactory extends Factory
             'slug' => fake()->slug(),
             'start_date' => fake()->date('m-d'),
             'end_date' => fake()->date('m-d'),
-            'is_permanent' => false
+            'is_permanent' => false,
         ];
     }
 }

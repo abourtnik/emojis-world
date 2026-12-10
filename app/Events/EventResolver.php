@@ -4,10 +4,10 @@ namespace App\Events;
 
 use App\Models\Emoji;
 use App\Models\Event;
+use BadMethodCallException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
-use BadMethodCallException;
 
 class EventResolver
 {
@@ -33,9 +33,9 @@ class EventResolver
         return $this->$method();
     }
 
-    private function default() : Collection
+    private function default(): Collection
     {
-        return Cache::rememberForever('event-' .$this->event->id. '-emojis', function () {
+        return Cache::rememberForever('event-'.$this->event->id.'-emojis', function () {
             return $this->event
                 ->emojis()
                 ->scopes('withoutChildren')
@@ -59,6 +59,5 @@ class EventResolver
             ->orderBy('count', 'desc')
             ->limit(100)
             ->get();
-
     }
 }

@@ -1,9 +1,9 @@
 <?php
 
+use App\Models\Emoji;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Models\Emoji;
 
 return new class extends Migration
 {

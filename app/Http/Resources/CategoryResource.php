@@ -22,7 +22,7 @@ class CategoryResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'emojis_count' => $this->count,
-            'sub_categories' => SubCategoryResource::collection($this->subCategories)
+            'sub_categories' => SubCategoryResource::collection($this->subCategories),
         ];
     }
 }

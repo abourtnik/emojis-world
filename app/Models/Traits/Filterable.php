@@ -9,13 +9,11 @@ trait Filterable
     /**
      * Apply all relevant filters.
      *
-     * @param Builder $query
-     * @param array<string, mixed> $filters
-     * @return Builder
+     * @param  array<string, mixed>  $filters
      */
-    public function scopeFilter(Builder $query, array $filters = []) : Builder
+    public function scopeFilter(Builder $query, array $filters = []): Builder
     {
-        $filterClass = 'App\\Filters\\' .class_basename($this). 'Filters';
+        $filterClass = 'App\\Filters\\'.class_basename($this).'Filters';
 
         $filterClass = new $filterClass($filters);
 

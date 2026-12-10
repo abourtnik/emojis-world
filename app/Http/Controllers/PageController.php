@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Actions\ShowIndexPage;
+use App\Facades\Endpoint;
 use App\Http\Requests\SearchRequest;
 use App\Models\Emoji;
-use App\Facades\Endpoint;
 use Illuminate\Contracts\View\View;
 
 class PageController extends Controller

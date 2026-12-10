@@ -7,24 +7,23 @@ use App\Enums\Direction;
 use App\Enums\Gender;
 use App\Enums\SkinTone;
 use App\Models\Traits\Filterable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Laravel\Scout\Searchable;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\HtmlString;
-
 
 /**
  * @mixin IdeHelperEmoji
  */
 class Emoji extends Model
 {
-    use HasFactory, Filterable, Searchable;
+    use Filterable, HasFactory, Searchable;
 
     protected $guarded = ['id'];
 
@@ -47,23 +46,22 @@ class Emoji extends Model
     /**
      * -------------------- RELATIONS --------------------
      */
-
-    public function category (): BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function subCategory (): BelongsTo
+    public function subCategory(): BelongsTo
     {
         return $this->belongsTo(SubCategory::class);
     }
 
-    public function children (): HasMany
+    public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
-    public function parent (): HasOne
+    public function parent(): HasOne
     {
         return $this->hasOne(self::class, 'id', 'parent_id');
     }
@@ -76,7 +74,6 @@ class Emoji extends Model
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function version(): Attribute
     {
         return Attribute::make(
@@ -101,14 +98,14 @@ class Emoji extends Model
     protected function keywordsAsString(): Attribute
     {
         return Attribute::make(
-            get: fn () => implode(', ' , $this->keywords)
+            get: fn () => implode(', ', $this->keywords)
         );
     }
 
     protected function codepoint(): Attribute
     {
         return Attribute::make(
-            get: fn () => Str::of($this->unicode)->explode(' ')->map(fn($code) => 'U+' . $code)->join(' ')
+            get: fn () => Str::of($this->unicode)->explode(' ')->map(fn ($code) => 'U+'.$code)->join(' ')
         );
     }
 
@@ -118,7 +115,7 @@ class Emoji extends Model
             $html = collect(preg_split('/\n{2,}/', $this->description))
                 ->map(fn (string $p) => trim($p))
                 ->filter()
-                ->map(fn (string $p) => '<p>' . e($p) . '</p>')
+                ->map(fn (string $p) => '<p>'.e($p).'</p>')
                 ->implode("\n");
 
             return new HtmlString($html);
@@ -133,13 +130,10 @@ class Emoji extends Model
     /**
      * -------------------- SCOPES --------------------
      */
-
-
     protected function scopeWithoutChildren(Builder $query): void
     {
         $query->whereNull('parent_id');
     }
-
 
     /**
      * -------------------- LARAVEL SCOUT --------------------
@@ -158,7 +152,7 @@ class Emoji extends Model
      *
      * @return array<string, mixed>
      */
-    public function toSearchableArray() : array
+    public function toSearchableArray(): array
     {
         return [
             'id' => (string) $this->id,
@@ -185,7 +179,6 @@ class Emoji extends Model
     /**
      * -------------------- METHODS --------------------
      */
-
     public function genderSlug(Gender $gender): string
     {
         return Str::replaceFirst(

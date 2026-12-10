@@ -21,7 +21,7 @@ class SubCategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'emojis_count' => $this->count
+            'emojis_count' => $this->count,
         ];
     }
 }

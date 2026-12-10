@@ -14,7 +14,7 @@ class Logger
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(Request): (Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -28,7 +28,7 @@ class Logger
             return $response;
         }
 
-        $crawlerDetect = new CrawlerDetect();
+        $crawlerDetect = new CrawlerDetect;
 
         if ($crawlerDetect->isCrawler($request->userAgent())) {
             return $response;

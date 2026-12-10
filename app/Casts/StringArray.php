@@ -14,7 +14,7 @@ class StringArray implements CastsAttributes
      */
     public function get(Model $model, string $key, mixed $value, array $attributes): mixed
     {
-        return explode( ',' ,$value);
+        return explode(',', $value);
     }
 
     /**

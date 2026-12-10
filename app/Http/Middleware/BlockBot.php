@@ -12,11 +12,11 @@ class BlockBot
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(Request): (Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $crawlerDetect = new CrawlerDetect();
+        $crawlerDetect = new CrawlerDetect;
 
         if ($crawlerDetect->isCrawler($request->userAgent())) {
             return response()->json(['message' => 'Bot detected'], 403);

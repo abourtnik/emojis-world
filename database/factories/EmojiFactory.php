@@ -31,7 +31,7 @@ class EmojiFactory extends Factory
             'count' => 0,
             'description' => fake()->sentence(),
             'version' => fake()->randomElement(SearchRequest::AVAILABLE_VERSIONS),
-            'keywords' => fake()->words()
+            'keywords' => fake()->words(),
         ];
     }
 }

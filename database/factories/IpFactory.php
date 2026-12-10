@@ -20,34 +20,30 @@ class IpFactory extends Factory
         return [
             'ip' => fake()->ipv4(),
             'banned' => false,
-            'ignored' => false
+            'ignored' => false,
         ];
     }
 
     /**
      * Indicate that the ip is banned.
-     *
-     * @return Factory
      */
-    public function banned() : Factory
+    public function banned(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'banned' => true
+                'banned' => true,
             ];
         });
     }
 
     /**
      * Indicate that the ip is ignored for logs.
-     *
-     * @return Factory
      */
-    public function ignored() : Factory
+    public function ignored(): Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'ignored' => true
+                'ignored' => true,
             ];
         });
     }

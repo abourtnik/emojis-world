@@ -3,7 +3,6 @@
 use App\Models\Emoji;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Default Search Engine
@@ -195,38 +194,37 @@ return [
                         ['name' => 'category_name', 'type' => 'string', 'locale' => 'en', 'stem' => true],
                         ['name' => 'sub_category_name', 'type' => 'string', 'locale' => 'en', 'stem' => true],
                         ['name' => 'keywords', 'type' => 'string[]', 'locale' => 'en', 'stem' => true],
-                        ['name' => 'version', 'type' => 'float']
+                        ['name' => 'version', 'type' => 'float'],
                     ],
-                    'default_sorting_field' => 'category_id'
-                ]
-            ]
-        ]
+                    'default_sorting_field' => 'category_id',
+                ],
+            ],
+        ],
 
         // 'max_total_results' => env('TYPESENSE_MAX_TOTAL_RESULTS', 1000),
-        ////'model-settings' => [
-            // User::class => [
-            //     'collection-schema' => [
-            //         'fields' => [
-            //             [
-            //                 'name' => 'id',
-            //                 'type' => 'string',
-            //             ],
-            //             [
-            //                 'name' => 'name',
-            //                 'type' => 'string',
-            //             ],
-            //             [
-            //                 'name' => 'created_at',
-            //                 'type' => 'int64',
-            //             ],
-            //         ],
-            //         'default_sorting_field' => 'created_at',
-            //     ],
-            //     'search-parameters' => [
-            //         'query_by' => 'name'
-            //     ],
-            // ],
-        ],
-    ////],
-
+        // //'model-settings' => [
+        // User::class => [
+        //     'collection-schema' => [
+        //         'fields' => [
+        //             [
+        //                 'name' => 'id',
+        //                 'type' => 'string',
+        //             ],
+        //             [
+        //                 'name' => 'name',
+        //                 'type' => 'string',
+        //             ],
+        //             [
+        //                 'name' => 'created_at',
+        //                 'type' => 'int64',
+        //             ],
+        //         ],
+        //         'default_sorting_field' => 'created_at',
+        //     ],
+        //     'search-parameters' => [
+        //         'query_by' => 'name'
+        //     ],
+        // ],
+    ],
+    // //],
 ];

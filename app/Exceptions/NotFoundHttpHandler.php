@@ -3,10 +3,10 @@
 namespace App\Exceptions;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Http\Request;
 use Illuminate\Foundation\Configuration\Exceptions;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class NotFoundHttpHandler
 {
@@ -31,7 +31,6 @@ class NotFoundHttpHandler
         $previous = $e->getPrevious();
 
         if ($previous instanceof ModelNotFoundException) {
-
             $model = Str::of($previous->getModel())->classBasename();
 
             return __(':model Not Found', ['model' => $model]);

@@ -21,15 +21,12 @@ class Filter
 
     /**
      * The builder instance.
-     *
-     * @var Builder
      */
     protected Builder $builder;
 
-    public function apply(Builder $builder) : Builder
+    public function apply(Builder $builder): Builder
     {
         foreach ($this->receivedFilters() as $name => $value) {
-
             $this->builder = $builder;
 
             $method = Str::camel($name);

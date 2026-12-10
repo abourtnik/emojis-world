@@ -19,7 +19,7 @@ class EventController extends Controller
     {
         return view('pages.event', [
             'event' => $event,
-            'emojis' => $event->getEmojis()
+            'emojis' => $event->getEmojis(),
         ]);
     }
 }

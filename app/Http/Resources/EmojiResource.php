@@ -11,7 +11,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class EmojiResource extends JsonResource
 {
-
     public static $wrap = null;
 
     /**
@@ -40,7 +39,7 @@ class EmojiResource extends JsonResource
                 return [
                     'parent' => EmojiParentResource::make($this->parent),
                 ];
-            })
+            }),
         ];
     }
 }

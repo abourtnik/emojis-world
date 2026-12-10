@@ -7,16 +7,15 @@ use App\Http\Requests\SearchRequest;
 use App\Http\Resources\EmojiCollection;
 use App\Http\Resources\EmojiResource;
 use App\Models\Emoji;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 
 class EmojiController extends Controller
 {
-
     public function index(): JsonResponse
     {
         return response()->json([
-            'message' => 'Welcome on Emojis World API (version ' .config('app.version'). ') !!'
+            'message' => 'Welcome on Emojis World API (version '.config('app.version').') !!',
         ]);
     }
 
@@ -31,10 +30,10 @@ class EmojiController extends Controller
                     'query_by' => 'name,emoji,description,category_name,sub_category_name,keywords',
                     'query_by_weights' => '20,1,10,5,2,7',
                     'per_page' => $request->validated('limit'),
-                    'num_typos'=> 2,
+                    'num_typos' => 2,
                     'drop_tokens_threshold' => 0,
                     'typo_tokens_threshold' => 1,
-                    'prefix' => true
+                    'prefix' => true,
                 ])
                 ->when($request->validated('categories'), function ($query) use ($request) {
                     return $query->whereIn('category_id', $request->validated('categories'));

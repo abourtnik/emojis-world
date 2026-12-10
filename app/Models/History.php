@@ -20,7 +20,8 @@ class History extends Model
         'date' => 'datetime',
     ];
 
-    public function emoji (): BelongsTo {
+    public function emoji(): BelongsTo
+    {
         return $this->belongsTo(Emoji::class);
     }
 }

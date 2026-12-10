@@ -3,9 +3,9 @@
 namespace App\Providers;
 
 use App\Services\EndpointService;
-use Illuminate\Support\ServiceProvider;
 use App\View\Composers\TrackingComposer;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->singleton(EndpointService::class, function () {
-            return new EndpointService();
+            return new EndpointService;
         });
 
         View::composer('layout', TrackingComposer::class);

@@ -10,7 +10,7 @@ class TrackingComposer
     {
         $view->with([
             'showStatistics' => $this->shouldShowStatistics(),
-            'showAds' => $this->shouldShowAds()
+            'showAds' => $this->shouldShowAds(),
         ]);
     }
 

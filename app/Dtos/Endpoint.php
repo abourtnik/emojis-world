@@ -3,13 +3,19 @@
 namespace App\Dtos;
 
 use Illuminate\Support\Collection;
+
 class Endpoint
 {
     public string $name;
+
     public string $description;
+
     public string $path;
+
     public Collection $params;
+
     public string $example;
+
     public array $response;
 
     public function __construct(
@@ -32,7 +38,7 @@ class Endpoint
     {
         $protocol = request()->secure() ? 'https://' : 'http://';
 
-        return $protocol .config('app.api_url') .'/v'.config('app.api_version'). $path;
+        return $protocol.config('app.api_url').'/v'.config('app.api_version').$path;
     }
 
     public function getJsonExample(): false|string

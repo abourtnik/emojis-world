@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Emoji;
 use App\Models\Category;
+use App\Models\Emoji;
 use App\Models\SubCategory;
 use Illuminate\Database\Seeder;
 

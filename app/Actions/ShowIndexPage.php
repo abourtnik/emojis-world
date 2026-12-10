@@ -5,9 +5,9 @@ namespace App\Actions;
 use App\Models\Category;
 use App\Models\Emoji;
 use App\Services\EventService;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Cookie;
 
@@ -21,7 +21,7 @@ class ShowIndexPage
             'events' => EventService::getEvents(),
             'allCategories' => $this->allCategories(),
             'categories' => $this->categories($emojis),
-            'history' => $this->history($emojis)
+            'history' => $this->history($emojis),
         ];
     }
 
@@ -35,10 +35,10 @@ class ShowIndexPage
             ->options([
                 'query_by' => 'name,emoji,description,category_name,sub_category_name,keywords',
                 'query_by_weights' => '20,1,10,5,2,7',
-                'num_typos'=> 2,
+                'num_typos' => 2,
                 'drop_tokens_threshold' => 0,
                 'typo_tokens_threshold' => 1,
-                'prefix' => true
+                'prefix' => true,
             ])
             ->get();
     }
@@ -95,6 +95,6 @@ class ShowIndexPage
             return $query->whereIn('emojis.id', $emojis->pluck('id')->toArray())->get();
         }
 
-        return Cache::rememberForever('visitor-' .$visitorId. '-history', fn () => $query->get());
+        return Cache::rememberForever('visitor-'.$visitorId.'-history', fn () => $query->get());
     }
 }

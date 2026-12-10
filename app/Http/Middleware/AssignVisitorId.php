@@ -10,12 +10,13 @@ use Symfony\Component\HttpFoundation\Response;
 class AssignVisitorId
 {
     public const string COOKIE_NAME = 'visitor_id';
+
     public const int COOKIE_LIFETIME = 60 * 24 * 365 * 20; // 20 years
 
     /**
      * Handle an incoming request.
      *
-     * @param Closure(Request): (Response) $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {

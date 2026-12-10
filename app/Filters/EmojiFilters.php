@@ -7,8 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 class EmojiFilters extends Filter
 {
     /**
-     * @param string[] $categories
-     * @return Builder
+     * @param  string[]  $categories
      */
     public function categories(array $categories): Builder
     {
@@ -16,8 +15,7 @@ class EmojiFilters extends Filter
     }
 
     /**
-     * @param string[] $subCategories
-     * @return Builder
+     * @param  string[]  $subCategories
      */
     public function subCategories(array $subCategories): Builder
     {
@@ -25,8 +23,7 @@ class EmojiFilters extends Filter
     }
 
     /**
-     * @param string[] $versions
-     * @return Builder
+     * @param  string[]  $versions
      */
     public function versions(array $versions): Builder
     {

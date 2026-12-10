@@ -25,15 +25,14 @@ class Event extends Model
     /**
      * -------------------- RELATIONS --------------------
      */
-
-    public function emojis (): BelongsToMany {
+    public function emojis(): BelongsToMany
+    {
         return $this->belongsToMany(Emoji::class, 'event_has_emojis');
     }
 
     /**
      * -------------------- ATTRIBUTES --------------------
      */
-
     protected function route(): Attribute
     {
         return Attribute::make(
@@ -44,14 +43,13 @@ class Event extends Model
     protected function imageUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => asset('events/' . $this->image)
+            get: fn () => asset('events/'.$this->image)
         );
     }
 
     /**
      * -------------------- METHODS --------------------
      */
-
     public function getEmojis(): Collection
     {
         return (new EventResolver($this))->resolve();
